@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-type" content="text/html;charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Desbloqueio do Cartão - Palmeiras</title>
+    <style>
+        body { background-color:#f9f9f9; font-family:Arial,sans-serif; margin:0; padding:0; }
+        .header { background:#fff; padding:15px 0; text-align:center; }
+        .header img { width:60px; }
+        .main-container { max-width:600px; margin:20px auto; background:#fff; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,.1); overflow:hidden; }
+        .video-container { width:100%; background:#000; position:relative; overflow:hidden; }
+        .video-container vturb-smartplayer { width:100% !important; display:block !important; }
+        @media (min-width:769px){ .video-container{ aspect-ratio:16/9; max-height:400px; } .video-container vturb-smartplayer{ height:100% !important; } }
+        @media (max-width:768px) and (min-width:481px){ .video-container{ aspect-ratio:16/9; max-height:350px; } }
+        @media (max-width:480px){
+            .main-container{ margin:10px 0 !important; border-radius:0 !important; }
+            .video-container{ width:100vw !important; height:56.25vw !important; max-height:300px; min-height:200px; }
+        }
+        .limit-section { background:linear-gradient(135deg,#006437,#0066cc); color:#fff; text-align:center; padding:20px; font-size:24px; font-weight:bold; }
+        .content-section { padding:30px; text-align:center; }
+        .queue-text { font-size:18px; color:#006437; margin-bottom:20px; }
+        .loading-bar { width:100%; height:8px; background:#e0e0e0; border-radius:4px; overflow:hidden; margin-bottom:15px; }
+        .loading-progress { height:100%; background:linear-gradient(90deg,#006437,#0066cc); width:0%; border-radius:4px; animation:loading 30s linear forwards; }
+        @keyframes loading { 0%{width:0%} 100%{width:100%} }
+        .queue-counter { font-size:14px; color:#666; }
+        .attendant-section, .phone-section { display:none; margin-bottom:30px; }
+        .attendant-title { font-size:18px; color:#006437; margin-bottom:15px; }
+        .attendant-name { font-size:22px; font-weight:bold; color:#006437; margin-bottom:20px; }
+        .attendant-photo { width:120px; height:120px; border-radius:50%; margin:0 auto 20px; overflow:hidden; border:4px solid #006437; }
+        .attendant-photo img { width:100%; height:100%; object-fit:cover; }
+        .phone-label { font-size:16px; color:#333; margin-bottom:10px; text-align:left; }
+        .phone-input { width:100%; padding:15px; border:2px solid #ddd; border-radius:8px; font-size:16px; outline:none; box-sizing:border-box; }
+        .phone-input:focus { border-color:#006437; }
+        .unlock-button { display:none; background:#006437; color:#fff; font-weight:bold; border:none; padding:15px 40px; border-radius:8px; font-size:18px; cursor:pointer; width:100%; }
+        .unlock-button:hover { background:#003D1F; }
+        .unlock-button:disabled { background:#ccc; cursor:not-allowed; }
+        .styles_company__HQYS3 { display:flex; flex-direction:column; text-align:center; gap:24px; padding:24px 16px 32px; }
+        .styles_company__HQYS3 p { font-size:.75rem; line-height:16px; margin:0; color:#666; }
+        @media (max-width:768px){
+            .main-container{ margin:10px; border-radius:0; }
+            .limit-section{ font-size:20px; padding:15px; }
+            .content-section{ padding:20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/palmeiras.png" alt="Logo">
+    </div>
+
+    <div class="main-container">
+        <div class="video-container" id="videoContainer" style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#f0f7f2;border:3px dashed #006437;color:#006437;font-weight:800;font-size:1.25rem;letter-spacing:1px;text-transform:uppercase;">
+            COLOCAR VSL AQUI
+        </div>
+
+        <div class="limit-section">Limite de R$ 4.700 reais liberado!</div>
+
+        <div class="content-section">
+            <div class="queue-loading" id="queueLoading">
+                <div class="queue-text">Você está na fila de espera para ser atendido por um de nossos atendentes</div>
+                <div class="loading-bar"><div class="loading-progress"></div></div>
+                <div class="queue-counter" id="queueCounter">Aguarde... Tempo estimado: 30 segundos</div>
+            </div>
+
+            <div class="attendant-section" id="attendantSection">
+                <div class="attendant-title">Atendimento Oficial</div>
+                <div class="attendant-name">Cartão Palmeiras</div>
+                <div class="attendant-photo" style="border-color:#006437;background:#fff;"><img src="images/palmeiras.png" alt="Palmeiras"></div>
+            </div>
+
+            <div class="phone-section" id="phoneSection">
+                <div class="phone-label">Digite seu número de telefone:</div>
+                <input type="tel" class="phone-input" id="phoneInput" placeholder="(11) 99999-9999" maxlength="15">
+            </div>
+
+            <button class="unlock-button" id="unlockButton" disabled onclick="redirectToChat()">DESBLOQUEAR CARTÃO</button>
+        </div>
+    </div>
+
+    <div class="styles_company__HQYS3">
+        <div>
+            <p>CARTÃO PALMEIRAS | Sociedade Esportiva Palmeiras | Rua Palestra Itália, 200 - Perdizes - São Paulo/SP - CEP 05005-030</p>
+            <p>© 2026 - Todos os direitos reservados</p>
+        </div>
+    </div>
+
+    <script>
+        // VSL placeholder — player removido
+
+        let timeLeft = 30;
+        function updateCounter(){
+            const c = document.getElementById('queueCounter');
+            if(timeLeft > 0){ c.textContent = `Aguarde... Tempo estimado: ${timeLeft} segundos`; timeLeft--; setTimeout(updateCounter,1000); }
+            else { c.textContent = 'Conectando...'; }
+        }
+        updateCounter();
+
+        setTimeout(function(){
+            document.getElementById('queueLoading').style.display='none';
+            document.getElementById('attendantSection').style.display='block';
+            document.getElementById('phoneSection').style.display='block';
+            document.getElementById('unlockButton').style.display='block';
+        }, 40000);
+
+        document.getElementById('phoneInput').addEventListener('input', function(e){
+            let v = e.target.value.replace(/\D/g,'');
+            if(v.length>=11) v = v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3');
+            else if(v.length>=7) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+            else if(v.length>=3) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+            else if(v.length>=1) v = v.replace(/(\d{0,2})/,'($1');
+            e.target.value = v;
+            document.getElementById('unlockButton').disabled = v.length < 14;
+        });
+
+        function redirectToChat(){
+            const phone = document.getElementById('phoneInput').value;
+            if(phone.length >= 14){
+                const p = new URLSearchParams(window.location.search);
+                p.set('phone', phone);
+                window.location.href = '../14/index.html?' + p.toString();
+            } else {
+                alert('Por favor, digite um número de telefone válido.');
+            }
+        }
+
+        // Propaga UTM/cpf nos links internos
+        (function(){
+            const params = new URLSearchParams(window.location.search);
+            const utms = {};
+            params.forEach((v,k)=>{ if(k.startsWith('utm_')||k==='cpf'||k==='fbclid'||k==='gclid') utms[k]=v; });
+            if(!Object.keys(utms).length) return;
+            document.querySelectorAll('a').forEach(link=>{
+                const href = link.getAttribute('href');
+                if(!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+                try {
+                    const url = new URL(href, window.location.origin);
+                    if(url.origin === window.location.origin){
+                        const lp = new URLSearchParams(url.search);
+                        Object.keys(utms).forEach(k=>lp.set(k,utms[k]));
+                        url.search = lp.toString();
+                        link.href = url.toString();
+                    }
+                } catch(_){}
+            });
+        })();
+    </script>
+</body>
+</html>
